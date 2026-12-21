@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=22mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{xcolor,microtype,needspace,titlesec}
+\usepackage{fancyhdr,lastpage}
+\usepackage[bookmarksopen=true,hidelinks]{hyperref}
+\definecolor{ink}{HTML}{162F45}
+\definecolor{accent}{HTML}{00766D}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.4pt plus 1.2pt minus 0.6pt}
+\setlength{\emergencystretch}{18pt}
+\linespread{1.01}
+\raggedbottom\pagestyle{empty}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 2pt minus 2pt}{4pt}
+\newcommand{\parthead}[2]{
+  {\sffamily\bfseries\color{accent}\small #1\par}
+  \vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont #2\par}
+  \vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{accent}{\textsf{\textbf{#1}}}}
+\newcommand{\checkfile}[1]{\texttt{#1}}
+
+\definecolor{muted}{HTML}{395265}
+\definecolor{ruleline}{HTML}{afc8cd}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{14pt}
+\setlength{\footskip}{31pt}
+\renewcommand{\headrule}{\color{ruleline}\hrule height .5pt width \headwidth}
+\renewcommand{\footrule}{\color{ruleline}\hrule height .5pt width \headwidth}
+\renewcommand{\footruleskip}{8pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{accent}PC-3939 \quad / \quad STATIC VACUUM}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}Spherical static horizons with flat toroidal infinity}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Mathematical relativity}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{muted}\thepage\hspace{0.6em}/\hspace{0.6em}\pageref*{LastPage}}
+\hypersetup{pdftitle={Spherical static horizons with flat toroidal infinity},pdfsubject={Static vacuum Einstein equations}}
+\begin{document}
+\parthead{MAIN RESULT}{Spherical static horizons with flat toroidal infinity}
+Can a static vacuum exterior with negative cosmological constant and a flat torus at infinity have a spherical horizon? We give an existence proof using a small Euclidean Schwarzschild region in the anti-de Sitter soliton. The horizon count and the flat torus can be chosen independently. Appendix A proves the local kernel estimate. Appendix B gives a consequence for extension of boundary Killing fields.
+
+\section*{1. Result and construction}\addcontentsline{toc}{section}{1. Result and construction}
+
+\lead{Theorem.} For every $L>0$ and all sufficiently small $m>0$ there exists a smooth connected three-dimensional static vacuum exterior $(M,g,V)$ with
+\[
+ \nabla^2 V=V(\operatorname{Ric}_g+3g),\qquad \Delta_g V=3V .
+\]
+It has one end, $V>0$ in the interior, and a single spherical boundary component where $V=0$ and $|dV|_g=1/(4m)$. With $\phi$ of period $4\pi/3$ and $z$ of period $L$, on the end put
+\[
+ b=d\rho^2/\rho^2+\rho^2(d\phi^2+dz^2).
+\]
+Then $g-b=O(\rho^{-5/2})$ in $b$-norm with three $b$-derivatives, and $V-\rho=O(\rho^{-3/2})$ with one such derivative. More generally, fix any flat metric $\widehat g$ on a two-torus and any integer $N\ge 1$. For each sufficiently large $\kappa$ there is an example with end metric $b=d\rho^2/\rho^2+\rho^2\widehat g$ and the same decay orders. Its boundary consists of exactly $N$ spheres, each with surface gravity $\kappa$.
+
+This gives the existence alternative in PC-3939. The topological hypothesis of Harvie and Wang [1, Theorem 1.8] matters. Their Kottler rigidity conclusion for non-spherical horizons cannot extend to all horizons with this conformal infinity.
+
+The starting point is a negative Einstein metric with two distinguished circles. The spatial $\phi$ circle closes off in the interior. We make the second circle, with coordinate $\tau$, close off over a new two-sphere. The static potential will be the length of $\partial_\tau$. Translation of the center of a small Schwarzschild hole is usually a linear obstruction. Here the symmetries fixing the gluing point exclude all three translations. The Euclidean Schwarzschild kernel calculation is closely related to McCormick [2, Proposition 5.10]. Appendix A proves the needed assertion directly for the present operator and symmetries. At infinity we use Lee's asymptotically hyperbolic Fredholm theorem [3].
+
+\section*{2. Approximate Einstein metrics}\addcontentsline{toc}{section}{2. Approximate Einstein metrics}
+
+Set $F(\rho)=\rho^2-\rho^{-1}$ for $\rho\ge1$, and take
+\[
+ G_0=\frac{d\rho^2}{F}+F\,d\phi^2+\rho^2 dz^2+\rho^2d\tau^2
+     =g_0+V_0^2d\tau^2,\qquad V_0=\rho .
+\]
+This is the Riemannian anti-de Sitter soliton, equivalently the flat-base Kottler metric with the roles of the circles exchanged. As $F'(1)=3$ the chosen period of $\phi$ makes the disk center smooth. In an orthonormal frame the curvature operator is diagonal on coordinate two-planes. The curvatures on the $\rho,\phi$ and $z,\tau$ planes are $-F''/2=-1+\rho^{-3}$ and $-F/\rho^2=-1+\rho^{-3}$, respectively. On mixed planes they are $-F'/(2\rho)=-1-\tfrac12\rho^{-3}$. Thus $\operatorname{Ric}_{G_0}=-3G_0$ and all sectional curvatures are nonpositive. The period of $\tau$ can be chosen freely.
+
+\clearpage The spatial manifold $M_0$ is an open disk times a circle. Choose $p$ at its disk center and $z=0$. Work with tensors invariant under all rotations and reflections of the disk, reflection of $z$ at zero, and all translations and reflections of $\tau$. Denote this compact group by $\mathcal G$. In $g_0$-normal spatial coordinates $x$ at $p$ the disk orthogonal group acts on the first two coordinates and the $z$ reflection negates $x^3$. Write $r=|x|$. As $V_0(p)=1$ and $dV_0(p)=0$, the coefficients of $G_0$ equal those of $dx^2+d\tau^2$ up to $O(r^2)$ on small annuli, with the same estimates in every fixed scaled derivative norm.
+
+Choose period $8\pi m$ for $\tau$. For $r\ge2m$ use the inner metric
+\[
+ H_m=(1-2m/r)d\tau^2+\frac{dr^2}{1-2m/r}+r^2d\Omega^2 .
+\]
+It is Ricci flat, and the circle closes smoothly over $r=2m$ with polar angle $\tau/(4m)$. Scale $x=m y,\ \tau=m t$. Then $m^{-2}H_m$ is the fixed unit-mass instanton $H_1$ with period $8\pi$. The four-manifold $X_m$ replaces $B^3\times S^1_\tau$ in $M_0\times S^1_\tau$ by a cap $S^2\times D^2_\tau$, identifying the angular spheres in the indicated coordinates.
+
+Let $a=m^{1/3}$. Define $A_m$ to equal $H_m$ for $r\le a$ and $G_0$ for $r\ge 2a$, interpolating by a fixed smooth radial cutoff of $r/a$ multiplying their difference on the intervening annulus. All symmetries extend over the cap. On that annulus the scaled differences of the two metrics from the flat product are $O(m/a+a^2)=O(a^2)$, in every fixed order. When scaling a chart by a length $s$, use the metric divided by $s^2$ and scale the time coordinate as well. If its period is too short, lift to a local cover before taking norms. These estimates concern the region away from the circle fixed set. At that set use ordinary smooth charts for $H_1$.
+
+\section*{3. Equation, norms and error}\addcontentsline{toc}{section}{3. Equation, norms and error}
+
+For a reference metric $A$ put
+\[
+ W^k=G^{ij}(\Gamma(G)^k_{ij}-\Gamma(A)^k_{ij}),\qquad
+ \mathcal F_A(G)=\operatorname{Ric}_G+3G-\tfrac12\mathcal L_W G .
+\]
+Differentiating at $G=A$ gives
+\[
+ P_A h=\tfrac12(\Delta_{L,A}+6)h,\qquad
+ (\Delta_L h)_{ij}=(\nabla^*\nabla h)_{ij}
+        +R_i{}^k h_{kj}+R_j{}^k h_{ki}-2R_{ikjl}h^{kl}.
+ \tag{1}
+\]
+This identity also holds for the interpolated reference metric, which need not be Einstein. Indeed $DW_A(h)^\flat=\operatorname{div}h-\tfrac12d\operatorname{tr}h$ with $(\operatorname{div}h)_j=\nabla^i h_{ij}$. Its Lie derivative cancels the divergence and Hessian terms in $2D\operatorname{Ric}$. The operator is elliptic and formally self-adjoint. From now on $A=A_m$.
+
+Fix $0<\gamma<1$, $k=3$, $-1<\nu<0$ and $\delta=5/2$. Use the length scale $s\asymp r$ near $p$ down to the cap, where $s\asymp m$, and $s\asymp1$ away from the gluing region. More precisely, take $s=r$ up to a fixed small normal-coordinate radius and $s=1$ outside a slightly larger fixed neighborhood, with a smooth positive interpolation. Let $b_\infty=1$ in this neighborhood and $b_\infty=\rho^{-\delta}$ near infinity, with fixed smooth positive interpolation. Put $w=s^\nu b_\infty$.
+
+Use the following norms on symmetric two-tensors. In a scaled chart at a point with scale $s$ and weight $w$ evaluated at that point, take
+\[
+ \|h\|_{\mathcal X}=\sup w^{-1}\|s^{-2}h\|_{C^{k,\gamma}},\qquad
+ \|f\|_{\mathcal Y}=\sup w^{-1}\|f\|_{C^{k-2,\gamma}} .
+ \tag{2}
+\]
+The tensors inside the norms are pulled back to the scaled chart. Thus the zeroth order factors on intrinsic norms are $w^{-1}$ and $s^2 w^{-1}$, respectively. Use balls of fixed small scaled size with enlarged balls available. Near $r=2m$ use a finite covering of $2\le r/m\le 5$ in $H_1$. On the other small annuli use scaled spatial coordinates and local lifts of the time circle. On the end these are the usual asymptotically hyperbolic Hölder norms, using lifted balls when needed. On the product exterior, invariance in $\tau$ permits calculations on any fixed period. The weights are comparable on enlarged balls, and the background metric and its inverse have uniform scaled bounds of every fixed order by section 2.
+
+\clearpage The error satisfies
+\[
+ \|\mathcal F_A(A)\|_{\mathcal Y}\le C a^{2-\nu}.
+ \tag{3}
+\]
+Inside the cutoff it is $3H_m$, of scaled size $O(s^2)$. On the cutoff annulus the $O(a^2)$ closeness to the flat metric gives the same bound for the rescaled error. The exterior error vanishes. For $\mathcal N(h)=\mathcal F_A(A+h)-\mathcal F_A(A)-P_A h$ the local Taylor estimate gives
+\[
+ \|\mathcal N(h)-\mathcal N(j)\|_{\mathcal Y}
+ \le C m^\nu(\|h\|_{\mathcal X}+\|j\|_{\mathcal X})\|h-j\|_{\mathcal X}
+ \tag{4}
+\]
+when $m^\nu(\|h\|_{\mathcal X}+\|j\|_{\mathcal X})$ is small. In scaled coordinates the equation is the same operator with the $3G$ term replaced by $3s^2 G$ for the scaled metric. Its coefficients are smooth functions of the metric and its inverse, and it uses at most two derivatives. The bound follows from the Hölder product estimates and $\sup w\le C m^\nu$.
+
+\section*{4. The three limiting operators}\addcontentsline{toc}{section}{4. The three limiting operators}
+
+\lead{Outer region.} On $G_0$ with any fixed period of $\tau$, $P_{G_0}$ is an isomorphism in the end-weighted Hölder spaces of weight $\delta$, with no interior weight. Indeed [3, Theorem C(c) and Proposition D] for boundary dimension three and shift $6$ give index zero and the $L^2$ kernel for $0<\delta<3$. The trace equation is $(\nabla^*\nabla+6)\operatorname{tr}h=0$. On trace-free tensors the $L^2$ kernel vanishes by nonpositive sectional curvature [3, proof of Theorem A, (8.8)]. Explicitly the integrated Weitzenböck formula bounds the quadratic form of $\Delta_L+6$ below by that of $3-\mathring{\operatorname{Rm}}$, itself bounded below by $-2K_{\max}$ pointwise. This is strictly positive off the disk center. The estimate applies to $L^2$ null solutions by elliptic regularity and cutoff.
+
+\lead{Flat region.} The time-independent limit on the punctured flat product is the componentwise Euclidean Laplacian in three variables up to a constant. A solution bounded by $C|x|^\nu$ extends across zero and vanishes by decay. For removability, inserting a cutoff on the radius-$s$ annulus in the distributional equation costs $O(s^{1+\nu})$.
+
+\lead{Inner region.} On the complete $H_1$ the limit is $\Delta_L/2$. In the $\mathcal G$-invariant subspace its kernel with $|h|=O(r^\nu)$ and corresponding scaled derivative bounds is zero. Appendix A proves this statement. The gauged null equation first forces the Bianchi one-form to vanish, so the tensor solves the linearized Ricci equation. In the scalar spherical decomposition only even degrees remain. They are pure Lie derivatives of sublinear harmonic vector fields. Spatial inversion removes the constant translations at infinity. This last symmetry is essential. For instance the axial translation mode $2\nabla^2((r-1)\cos\theta)$ in [2] is odd under $x^3\mapsto-x^3$.
+
+\section*{5. Uniform solvability}\addcontentsline{toc}{section}{5. Uniform solvability}
+
+We claim that for all sufficiently small $m$, on the invariant subspaces,
+\[
+       P_A\colon\mathcal X^{\mathcal G}\longrightarrow\mathcal Y^{\mathcal G}
+       \ \text{is invertible},\qquad
+       \|h\|_{\mathcal X}\le C\|P_A h\|_{\mathcal Y}
+ \tag{5}
+\]
+with $C$ independent of $m$.
+
+First, interior Schauder estimates on the enlarged scaled balls in section 3 bound $\|h\|_{\mathcal X}$ by a constant times $\|P_A h\|_{\mathcal Y}+\sup |h|_A/w$. For control near conformal infinity use a fixed cutoff $\eta$ zero on a fixed neighborhood of $p$ and one outside a slightly larger one. For all small $m$ the support lies in the exact outer metric. View $\eta h$ as a tensor on $G_0$ with one fixed time period, say one. This identification uses the coordinate $d\tau$ unchanged in local lifts, since the coefficients are independent of $\tau$. The outer inverse bounds the full end norm of $\eta h$ by
+\[
+ C\big(\|P_A h\|_{\mathcal Y}
+           +\|h\|_{C^{k-1,\gamma}(\operatorname{supp}d\eta)}\big).
+ \tag{6}
+\]
+This follows by commuting $P_{G_0}$ with $\eta$. In particular the estimate costs no $m$-dependent constant from a collapsing time circle.
+
+If the estimate in (5) fails, take $m_i\to0$ and invariant $h_i$ of norm one with $\|P_{A_i}h_i\|_{\mathcal Y}\to0$. On compact subsets away from $p$, transfer to the fixed-period background. A subsequence converges locally in $C^{k,\gamma'}$ for $\gamma'<\gamma$ to an outer null solution, of size $O(r^\nu)$ at $p$. In this description the omitted set is the time circle above $p$. The same cutoff estimate $O(s^{1+\nu})$ applies in its three transverse dimensions. The solution therefore extends distributionally and then smoothly across it. It is $L^2$ at infinity by $\delta>3/2$, so the outer kernel result gives zero. In particular the second term in (6) tends to zero by compact embedding. Together with the Schauder estimate this forces points with $|h_i|/w_i$ bounded below and $r_i\to0$.
+
+If $r_i/m_i$ stays bounded, divide the metric and tensor by $m_i^2$ in the rescaled coordinates of section 2 and additionally multiply the tensor by $m_i^{-\nu}$. We get a subsequential nonzero limit on $H_1$ with the weight of the inner kernel argument. The shift $6$ in (1) scales to $6m_i^2$. The inner result gives a contradiction.
+
+If $r_i/m_i\to\infty$, use $r_i$ instead of $m_i$ for the rescaling, lifting the time coordinate. On every compact punctured spatial annulus the scaled metrics converge smoothly to the flat product. This follows from $O(r_i^2+m_i/r_i)$ on annuli, including the transition if $r_i\asymp a_i$. The limit tensor is time-independent, nonzero at unit spatial radius, bounded by $C|x|^\nu$ on the whole punctured space, and solves the flat limit equation. This too is impossible. Thus the estimate in (5) holds.
+
+For surjectivity fix $m$. The metric $A_m$ is smooth and conformally compact asymptotically hyperbolic, and (2) gives equivalent norms for this fixed $m$ to the spaces in [3, Theorem C(c)]. By Proposition D there, the full operator is Fredholm of index zero with kernel its $L^2$ kernel. Its range is the annihilator of that kernel under the $L^2$ pairing. Indeed the weight gives $L^2$ integrability including derivatives, so formal self-adjointness gives the inclusion by cutoff. The kernel pairings are independent on compactly supported tests, hence equality by the index. For an invariant source its pairing with any kernel element equals its pairing with the group average of that element. The latter vanishes by injectivity on invariants. Averaging a solution gives an invariant solution. This proves (5) without assuming full nondegeneracy.
+
+\section*{6. The solution and its static quotient}\addcontentsline{toc}{section}{6. The solution and its static quotient}
+
+Apply the contraction mapping theorem to
+\[
+             h=-P_A^{-1}\big(\mathcal F_A(A)+\mathcal N(h)\big)
+\]
+in a closed invariant ball of radius $C_0 a^{2-\nu}$ in $\mathcal X$, with $C_0$ sufficiently large. Equations (3) to (5) apply because
+\[
+                 m^\nu a^{2-\nu}=m^{(2+2\nu)/3}\longrightarrow0 .
+\]
+Thus $G=A+h$ is positive definite and uniformly close to $A$ in scaled charts. It is smooth by elliptic bootstrapping, including at the circle fixed set in ordinary four-dimensional charts. It is complete and has the prescribed conformal infinity.
+
+For this solution the contracted Bianchi identity gives $\Delta_G W+\operatorname{Ric}_G(W)=0$, with $\Delta_G$ the rough Laplacian of nonpositive sign. Substitution of the gauged equation gives
+\[
+        \Delta_G |W|^2+W(|W|^2)=2|\nabla W|^2+6|W|^2 .
+\]
+Since $W\to0$ at infinity and the cap is smooth without boundary, the maximum principle gives $W=0$. Hence $\operatorname{Ric}_G=-3G$.
+
+The time circle acts freely except at its single fixed sphere. Time reflection eliminates every mixed time term on the global product off this sphere. Write $G=g+V^2d\tau^2$ there with $V>0$. The warped product Ricci equations are precisely the displayed static equations of section 1. Near the fixed sphere take normal distance $s$ and angle $\tau/(4m)$ using a unit normal frame adapted to time reflection. Normal geodesics and the circle action give a smooth quotient metric with boundary. More explicitly on the reflection-fixed meridian the metric extends evenly through $s=0$ by the half-turn of the circle, and the generating field is a rotation of weight one on each normal plane. Thus $V=s/(4m)+O(s^3)$ with smooth odd extension. No conical or degenerate boundary arises.
+
+Finally $G-G_0=O(\rho^{-5/2})$ with three intrinsic derivatives at infinity. Here $g_0-b=O(\rho^{-3})$ with the same derivatives. Restriction to horizontal vectors gives the claimed bound for $g$. The component along $\rho^{-1}\partial_\tau$ gives $V^2/\rho^2=1+O(\rho^{-5/2})$ with one derivative, proving the lapse estimate. The spatial manifold is $M_0$ minus an open ball, retaining its boundary sphere. The metric is complete up to this boundary. This proves the first assertion.
+
+\clearpage\section*{7. Prescribing the flat torus and the number of horizons}\addcontentsline{toc}{section}{7. Prescribing the flat torus and the number of horizons}
+
+Present the desired flat torus as a Euclidean plane modulo a lattice. In an orthonormal frame choose a lattice basis
+\[
+             (c\,4\pi/3,0),\qquad (c\eta,cNL)
+\]
+with $c,L>0$. This is possible by aligning the first axis with a primitive lattice vector. Construct the rectangular example above with period $L$ and lift it to the infinite cyclic cover along $z$. The disk action lifts to that cover, commuting with the generator $T$ of its deck group. On the end $T$ advances $z$ by $L$. The lift has one boundary sphere per period, and rotations preserve each sphere individually.
+
+Take the quotient by the group generated by $T^N$ composed with the disk rotation $\phi\mapsto\phi+\eta$. This action is free and proper. Each nonzero power shifts the lifted $z$ coordinate by a nonzero multiple of $NL$ while the disk rotations leave it fixed. The coordinate here is the lift of the original spatial circle coordinate, which extends continuously across the retained sphere. The quotient has exactly $N$ boundary spheres. A finite strip of $N$ periods outside the end has compact closure, and the end itself is the required torus product up to scale.
+
+Put $\rho'=\rho/c$ and $V'=V/c$. The new comparison metric is
+\[
+           \frac{d\rho'^2}{\rho'^2}+\rho'^2 c^2(d\phi^2+dz^2).
+\]
+Thus it has the prescribed flat cross-section, with the decay orders unchanged. The lapse rescaling preserves both static equations and gives the common surface gravity $1/(4mc)$. Choosing $m=1/(4c\kappa)$ finishes the proof.
+
+\section*{References}\addcontentsline{toc}{section}{References}
+
+[1] B. Harvie and Y.-K. Wang, \emph{On the geometry and uniqueness of asymptotically locally hyperbolic static vacuum black holes}, arXiv:2509.18026, Definition 1.1 and section 1.2.
+
+[2] S. McCormick, \emph{Static systems with many black holes and positive cosmological constant}, arXiv:2612.13691, sections 2.3, 3.1, 4.2 and 5.3. The common local model has zero cosmological constant.
+
+[3] J. M. Lee, \emph{Fredholm operators and Einstein metrics on conformally compact manifolds}, arXiv:math/0105046, Theorem C(c), Proposition D and Chapter 8.
+
+\clearpage\phantomsection\addcontentsline{toc}{section}{APPENDIX A}
+\parthead{APPENDIX A}{The reflected Euclidean Schwarzschild kernel}
+This is a direct proof of the inner kernel assertion in section 4. It uses the spherical mode decomposition as in McCormick, \emph{Static systems with many black holes and positive cosmological constant}, arXiv:2612.13691, sections 4.2 and 5.3. We give the equations in the required Ricci gauge and only for the symmetries of this construction.
+
+\lead{Lemma.} Write
+\[
+ f=1-2/r,\qquad H=f\,dt^2+f^{-1}dr^2+r^2\gamma,\qquad r\ge2,
+\]
+where $\gamma$ is the unit round two-sphere metric and $t$ has period $8\pi$. Include the smooth fixed sphere of the time action at $r=2$. Suppose $k$ is a smooth symmetric two-tensor invariant under time translations and reflection, the axial $O(2)$ and reflection of the third spatial coordinate. Assume
+\[
+ \Delta_{L,H} k=0,\qquad |\nabla^j k|_H=O(r^{\nu-j})
+      \quad(0\le j\le3),\qquad -1<\nu<0.
+\]
+Then $k=0$.
+
+\lead{Ricci equation.} Use $\mathcal Bk=\operatorname{div}k-\tfrac12 d\operatorname{tr}k$ with positive divergence $\nabla^i k_{ij}$. At the Ricci-flat metric $H$,
+\[
+ 2D\operatorname{Ric}(k)=\Delta_L k+\mathcal L_{(\mathcal Bk)^\sharp}H,
+ \qquad \mathcal B(D\operatorname{Ric}(k))=0.
+\]
+The second identity follows by differentiating the contracted Bianchi identity, since the background Ricci tensor vanishes. Also $\mathcal B(\mathcal L_X H)=\nabla^i\nabla_i X^\flat$ by commuting derivatives. Hence $\mathcal Bk$ is rough harmonic. Its squared norm is subharmonic and tends to zero at infinity, so the maximum principle on the complete smooth instanton gives
+\[
+                       \mathcal Bk=0,\qquad D\operatorname{Ric}(k)=0.
+ \tag{A1}
+\]
+
+\lead{Modes and the fixed sphere.} Time symmetry precludes all mixed time terms. With $Y=P_\ell(\cos\theta)$, use $D$ for the derivative of $\gamma$ and write a degree-$\ell$ part as
+\[
+ k_{tt}=f A Y,\quad k_{rr}=f^{-1}B Y,\quad
+ k_{ra}=C D_aY,\quad k_{ab}=r^2(H_0Y\gamma_{ab}+G D_aD_bY).
+ \tag{A2}
+\]
+Here $a,b$ are angular indices. In degree zero omit $C,G$. All amplitudes depend only on $r$. Axial reflections eliminate angular terms odd in the azimuthal differential. Thus only scalar harmonics, their gradients, the trace and the trace-free Hessian harmonics are needed. For example in the meridian frame the gradient and trace-free Hessian families have components proportional to $\sin\theta\,P_\ell'(\cos\theta)$ and $\sin^2\theta\,P_\ell''(\cos\theta)$. Completeness follows by polynomial density in the respective weighted integrals. Reflection in the third spatial coordinate leaves only even degrees. The degree projections preserve (A1) by rotational equivariance, since each of these families is obtained equivariantly from degree-$\ell$ scalars. The same projections preserve smoothness at the fixed sphere and the derivative bounds, with constants allowed to depend on $\ell$.
+
+The functions $A,B,C,H_0,G$ are smooth in $r$ down to $2$, and $A(2)=B(2)$. In terms of normal distance $s$, the difference $r-2$ is a smooth function of $s^2$ with expansion $s^2/8+O(s^4)$. In polar coordinates $(s,t/4)$, the radial and unit angular components of an invariant smooth tensor are even with equal value at zero. The mixed radial and sphere components are odd in $s$, so their coefficients in $dr$ are smooth in $r$. At infinity $A,B,H_0,G=O(r^\nu)$, $C=O(r^{1+\nu})$ with the corresponding differentiated bounds.
+
+\lead{Even degrees at least two.} Subtract $\mathcal L_X H$ with
+\[
+ X=\alpha Y\partial_r+\beta D^aY\partial_a,\qquad
+ \beta=G/2,\qquad \alpha=f(C-r^2\beta').
+\]
+The vector field is smooth at $r=2$ since $\alpha$ vanishes there. The mixed radial coefficient of the Lie derivative is $f^{-1}\alpha+r^2\beta'$, and the Hessian coefficient is $2\beta$. The residual therefore has $C=G=0$. It still solves the linearized Ricci equation by diffeomorphism invariance. Reuse $A,B,H_0$ for its remaining coefficients. They decay at infinity and still satisfy $A(2)=B(2)$.
+
+Compute to first order in a parameter $\epsilon$ with the diagonal metric
+\[
+     N^2dr^2+U^2dt^2+\sigma,\qquad
+ N=f^{-1/2}(1+\epsilon BY/2),\quad U=f^{1/2}(1+\epsilon AY/2),
+ \quad \sigma=r^2(1+\epsilon H_0Y)\gamma .
+\]
+The trace-free angular Ricci variation is $-\tfrac12(A+B)(D^2Y)^{\rm tf}$. In fact in the radial decomposition the angular Ricci tensor of $\sigma$ is pure trace, and the angular second fundamental form and its radial derivative are multiples of $\sigma$. The only possible trace-free terms are the angular Hessians $-N^{-1}D^2_\sigma N-U^{-1}D^2_\sigma U$. Since the trace-free Hessian is nonzero in these degrees, $B=-A$.
+
+On a leaf of constant $r$ let $\kappa_t=N^{-1}\partial_r\log U$ and $\kappa_s=(2N)^{-1}\partial_r\log(r^2(1+\epsilon H_0Y))$ be the time and spherical principal curvatures. The angular Codazzi equation, to first order, reads
+\[
+    \partial_a(\kappa_t+\kappa_s)
+                    =(\kappa_s-\kappa_t)\partial_a\log U.
+\]
+Its coefficient equation is
+\[
+ A'+H_0'-B\left(\frac{f'}{2f}+\frac1r\right)
+       =A\left(\frac1r-\frac{f'}{2f}\right),
+ \qquad H_0'+A'=-\frac{f'}{f}A.
+ \tag{A3}
+\]
+The time Ricci equation is $\Delta_{N^2dr^2+\sigma}U=0$ to first order. In its divergence form the radial flux divided by the round density has variation
+\[
+          \tfrac12 [r^2 f A'+r^2 f'(H_0+(A-B)/2)]Y,
+\]
+and the angular flux has variation $A D^aY/2$. Using $r^2f'=2$ and (A3) gives
+\[
+       (r^2 f A')'-\left(\ell(\ell+1)+\frac4{r^2 f}\right)A=0.
+ \tag{A4}
+\]
+We have $A(2)=0$ and $A(\infty)=0$. A positive maximum or negative minimum in the interior contradicts (A4). Thus $A=B=0$ and (A3) together with decay gives $H_0=0$. The original mode was precisely $\mathcal L_X H$.
+
+\lead{Degree zero.} First work only on $r>2$. Subtract $\mathcal L_X H$ with $X=\alpha\partial_r$, $\alpha=rH_0/2$, to make the angular variation zero. This coordinate change need not yet extend across the fixed sphere. Write the residual as the variation of
+\[
+                  F^{-1}dr^2+F e^{2\psi}dt^2+r^2\gamma
+\]
+at $(F,\psi)=(f,0)$. The radial minus time Ricci components in a unit frame are $2F\psi'/r$, and the angular Ricci tensor equals $(1-F-rF'-rF\psi')\gamma$. These follow by warping the two-dimensional base with sphere radius $r$. The linearized equations give $(\delta\psi)'=0$ and $(r\,\delta F)'=0$. Decay sets $\delta\psi=0$, hence $\delta F=c/r$. Restoring the Lie derivative, the original coefficients satisfy
+\[
+                   A=\frac{c/r+\alpha f'}{f},\qquad B=2\alpha'-A.
+\]
+Finiteness at $2$ requires $\alpha(2)=-c$. Differentiating numerator and denominator there gives $A(2)=\alpha'(2)+c/2$. Equality with $B(2)$ requires $A(2)=\alpha'(2)$, so $c=0$. Now $\alpha(2)=0$ and $X$ extends smoothly. This mode too is purely a Lie derivative.
+
+\lead{Removing the remaining vector fields.} For each even mode we have $k^{(\ell)}=\mathcal L_X H$ with $X$ smooth and purely spatial. By (A1) the vector field is rough harmonic. On the end use $x=r n\in\mathbb R^3$ for the spatial coordinates, $n\in S^2$. The formulas above give $\partial^j X=O(r^{1+\nu-j})$ for $0\le j\le2$ componentwise. Since $H-(dt^2+dx^2)=O_2(r^{-1})$ and $X$ is time independent, the Euclidean spatial Laplacian of each component is $O(r^{\nu-2})$. Multiply each component by a radial cutoff vanishing on $r\le3$ and equal to one on $r\ge4$, extending it by zero to $\mathbb R^3$. The Newton potential solving the same Poisson equation is $O(r^\nu)$ by splitting at $|y|=r/2$ and $2r$, using $-1<\nu<0$. The difference is an entire harmonic function of sublinear growth, hence constant. Each spatial Cartesian component is odd under $x\mapsto-x$ by the even degree and the vector transformation law. The cutoff and the Newton kernel preserve oddness. Thus the constant vanishes and $|X|_H\to0$. The maximum principle on $|X|_H^2$ gives $X=0$. Every mode vanishes, proving the lemma.
+
+\clearpage\phantomsection\addcontentsline{toc}{section}{APPENDIX B}
+\parthead{APPENDIX B}{A boundary translation that does not extend in dimension four}
+\lead{Corollary.} For the rectangular one-horizon metrics of the main theorem, the Einstein four-manifold $X_m$ is smoothly conformally compact, with flat rectangular conformal boundary $T^3$. It satisfies $\pi_1(\overline X_m,\partial\overline X_m)=0$. The Killing field $\partial_z$ of the flat boundary has no extension to an interior Killing field. Exactly the translations in the span of $\partial_\phi$ and $\partial_\tau$ extend infinitesimally.
+
+\lead{Boundary regularity.} Set $x=\rho^{-1}$ near infinity. In the given coordinates $x^2G_0$ is smooth up to $x=0$, with boundary metric $d\phi^2+dz^2+d\tau^2$. The intrinsic bounds of section 6 give
+\[
+         \partial^j\big(x^2(G-G_0)\big)=O(x^{5/2-j}),\qquad 0\le j\le 2 ,
+\]
+using ordinary derivatives in the compactified coordinates. Indeed the rescaled frames $x\partial_i$ have bounded connection coefficients for $G_0$, with bounded scaled derivatives. The compactified correction therefore extends by zero in class $C^2$. Theorem A of Chruściel, Delay, Lee and Skinner [4] gives a smooth geodesic compactification in a collar with the same boundary coordinates. Here the dimension of the Einstein manifold is even. Write $G=u^{-2}(du^2+h_u)$ there.
+
+\lead{Topology.} The compactified piece outside the cap is the product of $S^1_\tau$ with a solid torus minus the interior of a ball. Its fundamental group is generated freely as an abelian group by the two loops $z,\tau$. The cap $S^2\times D^2$ kills the $\tau$ generator along $S^2\times S^1$. Van Kampen gives
+\[
+  \pi_1(\overline X_m)=\mathbb Z\langle z\rangle,\qquad
+  \pi_1(T^3)\longrightarrow\pi_1(\overline X_m)\ \text{surjective}.
+\]
+This proves the relative assertion. Additivity gives $\chi(\overline X_m)=2$, since the product piece and the interface have Euler characteristic zero.
+
+\lead{Obstruction.} Suppose a Killing field $K$ restricts to $\partial_z$ on the boundary. In collar coordinates let $K=f\partial_u+Y$, with $Y$ tangential. The normal and mixed Killing equations give
+\[
+              f=u c(y),\qquad \partial_u Y=-u h_u^{-1}dc .
+\]
+Here $y$ denotes the boundary variables. In particular $c$ is smooth by evaluation at any fixed positive $u$, and $Y$ extends smoothly to $u=0$. The tangential equation there is $\mathcal L_{Y(0)}h_0=2c h_0$. Since $\partial_z$ is Killing for $h_0$, we get $c=0$ and $K=\partial_z$ on the collar.
+
+The time-$L$ flow of $K$ is the identity on the collar and thus on the connected interior, since it is an isometry. The flow exists for all time by completeness. This gives a circle action up to the boundary. The field must have a zero. Otherwise it would double smoothly to a nowhere vanishing field on the closed double, since it is constant in the collar. But the double has Euler characteristic $2\cdot2-\chi(T^3)=4$. A path from a zero to the collar would deform a constant orbit loop to a full $z$ orbit, contradicting the nontrivial class of that orbit. Hence no extension exists. The other two coordinate fields extend by construction. Subtracting their multiples proves the last assertion.
+
+\lead{Relation to earlier extension statements.} This contradicts the extension statement of [5, Theorem 5.4] in dimension four with vanishing relative fundamental group. The step replacing a solution by a prescribed boundary tensor inside the variation of the second fundamental form is discussed in [6, Remark 9.1]. The boundary values do not determine the normal derivative in that step. Reference [6] constructs a nine-dimensional example and discusses dimension four in Remark 9.4. The present construction only uses the inverse on a reflection-invariant subspace. A nondegeneracy hypothesis on the unrestricted operator is absent.
+
+The same obstruction prevents the argument for a full torus action in [7, Proposition 2.1 and proof of Proposition 3.5]. In particular a filling with this boundary need not have topology $D^2\times T^2$. Our filling has a different fundamental group. No assertion about uniqueness within that prescribed topology is needed.
+
+\lead{Static interpretation.} The Lorentzian exterior $-V^2dt^2+g$ has flat boundary $-dt^2+d\phi^2+dz^2$. Its conformal completion at infinity is $C^2$ by the estimate above. It is globally hyperbolic with the timelike conformal boundary included and the horizon excluded, as in [7, Theorem 3.8]. Indeed dividing by $V^2$ yields an ultrastatic metric. Its spatial metric $V^{-2}g$ is complete with the outer boundary included. Near the horizon its length dominates a positive multiple of $|ds|/s$ for distance $s$ from the horizon. Away from that collar the completed slice is compact. A causal curve parametrized by $t$ has spatial speed at most one. A finite endpoint of the time interval would therefore yield a limit point and permit continuation. Every constant time slice is Cauchy. The slice with metric $g$ completes smoothly at its single nondegenerate spherical horizon. This gives the alternative to the unrestricted uniqueness assertion in [7, Theorem 3.8] already noted as problematic in [1, Remark 1.9].
+
+\lead{Other hypotheses in the literature.} Galloway, Surya and Woolgar [8, Theorem 1.3] require weak convexity of high lapse levels in the optical metric. Their Proposition 1.1 instead assumes semidefiniteness of the same second fundamental form together with a sign on the mass aspect. These restrictions are absent in PC-3939. Even on the unmodified soliton the optical metric on the levels is $(1-\rho^{-3})d\phi^2+dz^2$. The axial principal curvature vanishes, so convexity in that direction does not follow from small perturbation alone.
+
+The small-hole geometry is related to localized plasma balls. The four-dimensional exact solution in [9, section 3.1] has a conformal boundary with nonzero Cotton tensor. The numerical constructions of [10] concern five and six bulk dimensions. Here the bulk is four-dimensional, both spatial boundary directions are compact, and the boundary representative is flat.
+
+\section*{Additional references}\addcontentsline{toc}{section}{Additional references}
+
+[4] P. T. Chruściel, E. Delay, J. M. Lee and D. N. Skinner, \emph{Boundary regularity of conformally compact Einstein metrics}, arXiv:math/0401386, Theorem A.
+
+[5] M. T. Anderson, \emph{Extension of symmetries on Einstein manifolds with boundary}, arXiv:0704.3373v6, Theorem 5.4.
+
+[6] E. Delay, \emph{Symmetry breaking Poincaré--Einstein metrics and non-extendable boundary Killing fields}, arXiv:2611.30754v1, section 9.
+
+[7] M. T. Anderson, P. T. Chruściel and E. Delay, \emph{Non-trivial, static, geodesically complete, vacuum space-times with a negative cosmological constant}, arXiv:gr-qc/0211006, sections 2 and 3.2.
+
+[8] G. J. Galloway, S. Surya and E. Woolgar, \emph{Non-existence of black holes in certain $\Lambda<0$ spacetimes}, arXiv:gr-qc/0212079, Definition 2.1, Proposition 1.1 and Theorem 1.3.
+
+[9] R. Emparan and G. Milanesi, \emph{Exact gravitational dual of a plasma ball}, arXiv:0905.4590, section 3.1.
+
+[10] P. Figueras and S. Tunyasuvunakool, \emph{Localized plasma balls}, arXiv:1404.0018, sections 1 and 2.
+
+\end{document}

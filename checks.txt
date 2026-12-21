@@ -1,0 +1,11 @@
+check_geometry.py
+Soliton: Ricci and curvature operator, static Hessian and Laplacian, disk period.
+Schwarzschild: Ricci, polar normalization, degree-zero equations and pole limit.
+All angular degrees: trace-free, radial-angular and time Ricci variations, scalar ODE.
+
+check_inner.py
+angular trace-free residual 0
+mixed radial-angular residual 0
+time residual 0
+radial minus time in degree zero residual 0
+angular in degree zero residual 0
